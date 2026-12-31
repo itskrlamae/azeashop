@@ -5,67 +5,87 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Azea Shop</title>
 <style>
-*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#fff0f6;margin:0;color:#5c2e4a}
-header{background:#fff;padding:14px;text-align:center;position:sticky;top:0;box-shadow:0 2px 10px #ffd6e8}
-h1{color:#ff5c9e;margin:0}.sub{font-size:13px;color:#999}
-nav{margin-top:10px}nav a{color:#ff5c9e;text-decoration:none;font-weight:bold;margin:0 8px;font-size:14px}
-.wrap{max-width:600px;margin:auto;padding:20px}
-.card{background:#fff;border:2px solid #ffd6e8;border-radius:18px;padding:16px;margin:12px 0;cursor:pointer}
-.card.selected{border-color:#ff5c9e;background:#ffeef5}
-.price{color:#ff5c9e;font-weight:bold;font-size:20px}
-.qty{display:flex;align-items:center;justify-content:center;gap:20px;background:#fff;border-radius:18px;padding:14px;margin:16px 0}
-.qty button{width:42px;height:42px;border-radius:50%;border:0;background:#ffd6e8;color:#ff5c9e;font-size:22px;font-weight:bold}
-#num{font-size:22px;font-weight:bold}
-.order{width:100%;background:#ff5c9e;color:#fff;border:0;padding:16px;border-radius:30px;font-size:17px;font-weight:bold}
-.box{background:#fff;border-radius:18px;padding:16px;margin:18px 0;font-size:14px;line-height:1.6}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#ffeef6;color:#4a2438;padding:20px}
+.wrap{max-width:520px;margin:auto}
+h1{text-align:center;color:#ff4f9a;margin:10px 0 5px}
+.sub{text-align:center;color:#777;margin-bottom:15px}
+.nav{text-align:center;margin-bottom:20px}
+.nav a{color:#ff4f9a;font-weight:bold;text-decoration:none;margin:0 10px}
+.card{background:#fff;border:2px solid #ffd3e6;border-radius:22px;padding:18px;margin:14px 0;cursor:pointer}
+.card.selected{border-color:#ff4f9a;background:#fff0f7}
+.price{color:#ff4f9a;font-weight:bold;font-size:22px;margin-top:4px}
+h3{margin:22px 0 10px}
+.qty{background:#fff;border-radius:22px;padding:18px;display:flex;justify-content:center;align-items:center;gap:28px;font-size:22px;font-weight:bold}
+.qty button{width:52px;height:52px;border:0;border-radius:50%;background:#ffd3e6;color:#ff4f9a;font-size:24px}
+.paygrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.pay{background:#fff;border:2px solid #ffd3e6;border-radius:18px;padding:16px 5px;text-align:center;font-weight:bold;cursor:pointer}
+.pay.selected{border-color:#ff4f9a;background:#ff4f9a;color:#fff}
+.details{display:none;background:#fff;border:2px solid #ffd3e6;border-radius:22px;padding:18px;margin-top:12px;text-align:center}
+.details img{width:100%;max-width:360px;border-radius:18px;margin:12px 0}
+.number{font-size:24px;font-weight:bold;letter-spacing:1px;margin:8px 0}
+.copy{background:#ffd3e6;color:#d81b73;border:0;border-radius:14px;padding:12px 18px;font-weight:bold;width:100%}
+.order{width:100%;border:0;border-radius:22px;padding:18px;background:#ff4f9a;color:#fff;font-size:18px;font-weight:bold;margin-top:18px}
+.box{background:#fff;border-radius:22px;padding:18px;margin:14px 0;line-height:1.6}
 </style>
 </head>
 <body>
-<header><h1>♡ Azea Shop ♡</h1><div class="sub">we're officially open | affordable services</div>
-<nav><a href="#products">Products</a><a href="#rules">Rules</a><a href="#payments">Payments</a></nav></header>
-<div class="wrap" id="products"><h3>Choose a service</h3><div id="list"></div>
-<h3>Choose amount</h3>
-<div class="qty"><button onclick="change(-1)">-</button><span id="num">1</span><button onclick="change(1)">+</button></div>
-<button class="order" id="order"></button>
-<div class="box" id="rules"><b>Rules</b><br>• Payment first<br>• No refund once processed</div>
-<div class="box" id="payments"><b>Payments</b><br>GCash only. Message @azeakim for the number.</div>
+<div class="wrap">
+<h1>♡ Azea Shop ♡</h1>
+<div class="sub">we're officially open | affordable services</div>
+<div class="nav"><a href="#products">Products</a><a href="#rules">Rules</a><a href="#payments">Payments</a></div>
+
+<div id="products">
+<div class="card selected" onclick="selectProduct(this,'ID\'s Soft Copy',100)"><b>ID's Soft Copy</b><div class="price">₱100</div></div>
+<div class="card" onclick="selectProduct(this,'TGA Customize',100)"><b>TGA Customize</b><div class="price">₱100</div></div>
+<div class="card" onclick="selectProduct(this,'TGA Premade',50)"><b>TGA Premade</b><div class="price">₱50</div></div>
 </div>
+
+<h3>Choose amount</h3>
+<div class="qty"><button onclick="changeQty(-1)">-</button><span id="qty">1</span><button onclick="changeQty(1)">+</button></div>
+
+<h3 id="payments">Choose payment</h3>
+<div class="paygrid">
+<div class="pay" onclick="selectPay(this,'Maya','09241713648','K***A L*N R*******O','inbound1790509605917617048.jpg')">Maya</div>
+<div class="pay" onclick="selectPay(this,'GoTyme','09241713648','K***A L*N R*******O','inbound391059519232167834.jpg')">GoTyme</div>
+<div class="pay" onclick="selectPay(this,'MariBank','11560287370','C**L E******M L****C','inbound3723900663375247485.jpg')">MariBank</div>
+</div>
+
+<div class="details" id="details">
+<div id="payName"></div>
+<img id="payQr" alt="Payment QR">
+<div class="number" id="payNumber"></div>
+<div id="payAccount"></div><br>
+<button class="copy" onclick="copyNumber()">Copy number</button>
+</div>
+
+<button class="order" id="orderBtn" onclick="placeOrder()">Place Order - ₱100</button>
+
+<div class="box" id="rules"><b>Rules</b><br>• Payment first<br>• No refund once processed</div>
+<div class="box"><b>Payments</b><br>Maya, GoTyme, and MariBank only. Choose one above to see the QR and number.</div>
+</div>
+
 <script>
-// ===== EDIT MO LANG DITO PAG MAY BAGONG SERVICE =====
-// Add ka lang ng line: ["Name ng service", price],
-const services=[
-["Tutorial: How to Fix Sus Account",100],
-["Tutorial: How to Fix Disabled Account",100],
-["Tutorial: How to Fix Sus IG Account",100],
-["Tutorial: How to Fix Disabled IG Account",100],
-["Tutorial: How to Unli Gmail",100],
-["Tutorial: How to One Name",100],
-["Tutorial: How to Be GB Seller",100],
-["Sim Registration",20],
-["Stickers / Stamp (each)",15],
-["Stickers / Stamp Bulk (min. 8pcs)",10],
-["ID's Template",150],
-["ID's Soft Copy",100],
-["TGA Customize",100],
-["TGA Premade",50],
-];
-// ===== WAG MO NA GALAWIN SA BABA =====
-let selected=services[0],qty=1;
-const list=document.getElementById('list');
-function update(){document.getElementById('num').textContent=qty;document.getElementById('order').textContent=`Place Order - ₱${selected[1]*qty}`;}
-function change(n){qty=Math.max(1,qty+n);update();}
-services.forEach((p,i)=>{
- const d=document.createElement('div');
- d.className='card'+(i==0?' selected':'');
- d.innerHTML=`<b>${p[0]}</b><br><span class="price">₱${p[1]}</span>`;
- d.onclick=()=>{selected=p;document.querySelectorAll('.card').forEach(c=>c.classList.remove('selected'));d.classList.add('selected');update();};
- list.appendChild(d);
-});
+let product="ID's Soft Copy", price=100, qty=1, payment="";
+function update(){document.getElementById('qty').textContent=qty;document.getElementById('orderBtn').textContent='Place Order - ₱'+(price*qty)}
+function selectProduct(el,name,p){document.querySelectorAll('.card').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');product=name;price=p;update()}
+function changeQty(n){qty=Math.max(1,qty+n);update()}
+function selectPay(el,name,number,account,qr){
+document.querySelectorAll('.pay').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');payment=name;
+document.getElementById('details').style.display='block';
+document.getElementById('payName').textContent='Scan to pay via '+name;
+document.getElementById('payQr').src=qr;
+document.getElementById('payNumber').textContent=number;
+document.getElementById('payAccount').textContent=account;
+}
+function copyNumber(){navigator.clipboard.writeText(document.getElementById('payNumber').textContent);alert('Number copied!')}
+function placeOrder(){
+if(!payment){alert('Please choose Maya, GoTyme, or MariBank first.');return}
+let text=`Hello! I want to order:\nProduct: ${product}\nAmount: ${qty}\nTotal: ₱${price*qty}\nPayment: ${payment}`;
+navigator.clipboard.writeText(text);
+alert('Order copied! Paste it in your message to @azeakim and send your payment screenshot.');
+}
 update();
-document.getElementById('order').onclick=()=>{
- const msg=encodeURIComponent(`Hi Azea Shop! I want to order:\n${selected[0]} x${qty}\nTotal: ₱${selected[1]*qty}`);
- window.open('https://t.me/azeakim?text='+msg,'_blank');
-};
 </script>
 </body>
 </html>
