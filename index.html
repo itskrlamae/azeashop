@@ -1,62 +1,24 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Azea Shop</title>
-<style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#ffeef6;color:#4a2438;padding:20px}
-.wrap{max-width:520px;margin:auto}
-h1{text-align:center;color:#ff4f9a;margin:10px 0 5px}
-.sub{text-align:center;color:#777;margin-bottom:15px}
-.nav{text-align:center;margin-bottom:20px}
-.nav a{color:#ff4f9a;font-weight:bold;text-decoration:none;margin:0 10px}
-.card{background:#fff;border:2px solid #ffd3e6;border-radius:22px;padding:18px;margin:14px 0;cursor:pointer}
-.card.selected{border-color:#ff4f9a;background:#fff0f7}
-.price{color:#ff4f9a;font-weight:bold;font-size:22px;margin-top:4px}
-.note{color:#888;font-size:14px;margin-top:3px}
-h3{margin:24px 0 10px}
-.qty{background:#fff;border-radius:22px;padding:18px;display:flex;justify-content:center;align-items:center;gap:28px;font-size:22px;font-weight:bold}
-.qty button{width:52px;height:52px;border:0;border-radius:50%;background:#ffd3e6;color:#ff4f9a;font-size:24px}
-.paygrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.pay{background:#fff;border:2px solid #ffd3e6;border-radius:18px;padding:16px 5px;text-align:center;font-weight:bold;cursor:pointer}
-.pay.selected{border-color:#ff4f9a;background:#ff4f9a;color:#fff}
-.details{display:none;background:#fff;border:2px solid #ffd3e6;border-radius:22px;padding:18px;margin-top:12px;text-align:center}
-.details img{width:100%;max-width:360px;border-radius:18px;margin:12px 0}
-.number{font-size:24px;font-weight:bold;letter-spacing:1px;margin:8px 0}
-.copy{background:#ffd3e6;color:#d81b73;border:0;border-radius:14px;padding:12px 18px;font-weight:bold;width:100%}
-.order{width:100%;border:0;border-radius:22px;padding:18px;background:#ff4f9a;color:#fff;font-size:18px;font-weight:bold;margin-top:18px}
-.box{background:#fff;border-radius:22px;padding:18px;margin:14px 0;line-height:1.6}
-</style>
-</head>
-<body>
-<div class="wrap">
-<h1>♡ Azea Shop ♡</h1>
-<div class="sub">we're officially open | affordable services</div>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Azea Shop</title><style>
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#ffeef6;color:#4a2438;padding:20px}.wrap{max-width:520px;margin:auto}h1{text-align:center;color:#ff4f9a}.sub,.nav{text-align:center;color:#777}.nav a{color:#ff4f9a;font-weight:bold;text-decoration:none;margin:0 10px}.card,.box,.qty{background:#fff;border:2px solid #ffd3e6;border-radius:22px;padding:18px;margin:14px 0}.card{cursor:pointer}.sel{border-color:#ff4f9a!important;background:#fff0f7!important}.price{color:#ff4f9a;font-weight:bold;font-size:22px}.note{color:#888;font-size:14px}.qty{display:flex;justify-content:center;gap:28px;align-items:center;font-size:22px;font-weight:bold}.qty button{width:52px;height:52px;border:0;border-radius:50%;background:#ffd3e6;color:#ff4f9a;font-size:24px}.paygrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.pay{background:#fff;border:2px solid #ffd3e6;border-radius:18px;padding:16px 5px;text-align:center;font-weight:bold;cursor:pointer}.pay.sel{background:#ff4f9a;color:#fff}.details{display:none;text-align:center}.details img{width:100%;max-width:360px;border-radius:18px}.number{font-size:24px;font-weight:bold;margin:8px}.copy,.order{width:100%;border:0;border-radius:18px;padding:16px;font-weight:bold}.copy{background:#ffd3e6;color:#d81b73}.order{background:#ff4f9a;color:#fff;font-size:18px;margin-top:18px}
+</style></head><body><div class="wrap">
+<h1>♡ Azea Shop ♡</h1><div class="sub">we're officially open | affordable services</div>
 <div class="nav"><a href="#products">Products</a><a href="#rules">Rules</a><a href="#payments">Payments</a></div>
-<div id="products">
-<h3>Tutorial - ₱100 each</h3>
-<div class="card selected" onclick="selectProduct(this,'Tutorial: How to fix sus account',100)"><b>How to fix sus account</b><div class="price">₱100</div></div>
-<div class="card" onclick="selectProduct(this,'Tutorial: How to fix disabled account',100)"><b>How to fix disabled account</b><div class="price">₱100</div></div>
-<div class="card" onclick="selectProduct(this,'Tutorial: How to fix sus IG account',100)"><b>How to fix sus IG account</b><div class="price">₱100</div></div>
-<div class="card" onclick="selectProduct(this,'Tutorial: How to fix disabled IG account',100)"><b>How to fix disabled IG account</b><div class="price">₱100</div></div>
-<div class="card" onclick="selectProduct(this,'Tutorial: How to unli gmail',100)"><b>How to unli gmail</b><div class="price">₱100</div></div>
-<div class="card" onclick="selectProduct(this,'Tutorial: How to one name',100)"><b>How to one name</b><div class="price">₱100</div></div>
-<div class="card" onclick="selectProduct(this,'Tutorial: How to be gb seller',100)"><b>How to be gb seller</b><div class="price">₱100</div></div>
-<h3>Services</h3>
-<div class="card" onclick="selectProduct(this,'Sim Registration',20)"><b>Sim Registration</b><div class="price">₱20</div></div>
-<div class="card" onclick="selectProduct(this,'Stickers/Stamp',15)"><b>Stickers/Stamp</b><div class="price">₱15 each</div></div>
-<div class="card" onclick="selectProduct(this,'Stickers/Stamp Bulk',10)"><b>Stickers/Stamp Bulk</b><div class="price">₱10 each</div><div class="note">minimum of 8 pcs</div></div>
-<h3>ID's</h3>
-<div class="card" onclick="selectProduct(this,'ID Template',150)"><b>ID's Template</b><div class="price">₱150</div></div>
-<div class="card" onclick="selectProduct(this,'ID Soft Copy',100)"><b>ID's Soft Copy</b><div class="price">₱100</div></div>
-<h3>Seller Set TGA</h3>
-<div class="card" onclick="selectProduct(this,'Seller Set TGA Customize',100)"><b>TGA Customize</b><div class="price">₱100</div></div>
-<div class="card" onclick="selectProduct(this,'Seller Set TGA Premade',50)"><b>TGA Premade</b><div class="price">₱50</div></div>
-</div>
-<h3>Choose amount</h3>
-<div class="qty"><button onclick="changeQty(-1)">-</button><span id="qty">1</span><button onclick="changeQty(1)">+</button></div>
-<h3 id="payments">Choose payment</h3>
-<div class="paygrid">
-<div class="pay" onclick="selectPay(this,'Maya','092417
+<div id="products"></div>
+<h3>Choose amount</h3><div class="qty"><button onclick="chg(-1)">-</button><span id="qty">1</span><button onclick="chg(1)">+</button></div>
+<h3 id="payments">Choose payment</h3><div class="paygrid" id="pays"></div>
+<div class="box details" id="details"><div id="payName"></div><img id="qr"><div class="number" id="num"></div><div id="acc"></div><br><button class="copy" onclick="navigator.clipboard.writeText(num.textContent);alert('Number copied!')">Copy number</button></div>
+<button class="order" id="btn" onclick="order()">Place Order - ₱100</button>
+<div class="box" id="rules"><b>Rules</b><br>• Payment first<br>• No refund once processed</div>
+<div class="box"><b>Payments</b><br>Maya, GoTyme, and MariBank only. Choose one above to see the QR and number.</div>
+</div><script>
+let groups=[["Tutorial - ₱100 each",[["How to fix sus account",100],["How to fix disabled account",100],["How to fix sus IG account",100],["How to fix disabled IG account",100],["How to unli gmail",100],["How to one name",100],["How to be gb seller",100]]],["Services",[["Sim Registration",20],["Stickers/Stamp",15,"₱15 each"],["Stickers/Stamp Bulk",10,"₱10 each","minimum of 8 pcs"]]],["ID's",[["ID's Template",150],["ID's Soft Copy",100]]],["Seller Set TGA",[["TGA Customize",100],["TGA Premade",50]]]];
+let product="Tutorial: How to fix sus account",price=100,qty=1,payment="";
+groups.forEach(g=>{products.innerHTML+=`<h3>${g[0]}</h3>`;g[1].forEach(p=>{let d=document.createElement("div");d.className="card";d.innerHTML=`<b>${p[0]}</b><div class="price">${p[2]||"₱"+p[1]}</div>${p[3]?`<div class="note">${p[3]}</div>`:""}`;d.onclick=()=>{document.querySelectorAll(".card").forEach(x=>x.classList.remove("sel"));d.classList.add("sel");product=(g[0].startsWith("Tutorial")?"Tutorial: ":"")+p[0];price=p[1];if(p[0].includes("Bulk")&&qty<8)qty=8;upd()};products.appendChild(d)})});
+document.querySelector(".card").classList.add("sel");
+let paysData=[["Maya","09241713648","K***A L*N R*******O","inbound1790509605917617048.jpg"],["GoTyme","09241713648","K***A L*N R*******O","inbound391059519232167834.jpg"],["MariBank","11560287370","C**L E******M L****C","inbound3723900663375247485.jpg"]];
+paysData.forEach(p=>{let d=document.createElement("div");d.className="pay";d.textContent=p[0];d.onclick=()=>{document.querySelectorAll(".pay").forEach(x=>x.classList.remove("sel"));d.classList.add("sel");payment=p[0];details.style.display="block";payName.textContent="Scan to pay via "+p[0];qr.src=p[3];num.textContent=p[1];acc.textContent=p[2]};pays.appendChild(d)});
+function upd(){document.getElementById("qty").textContent=qty;btn.textContent="Place Order - ₱"+price*qty}
+function chg(n){qty=Math.max(product.includes("Bulk")?8:1,qty+n);upd()}
+async function order(){if(!payment)return alert("Please choose Maya, GoTyme, or MariBank first.");let t=`♡︎ 𝗵𝗲𝗹𝗹𝗼, 𝗮𝘇𝗲𝗮! ♡︎\n𝗶 𝘄𝗮𝗻𝘁 𝘁𝗼 𝗼𝗿𝗱𝗲𝗿\n\n𝗽𝗿𝗼𝗱𝘂𝗰𝘁: ${product}\n𝗾𝘂𝗮𝗻𝘁𝗶𝘁𝘆: ${qty}\n𝘁𝗼𝘁𝗮𝗹: ₱${price*qty}\n𝗽𝗮𝘆𝗺𝗲𝗻𝘁: ${payment}\n\nito po payment screenshot ko:`;try{await navigator.clipboard.writeText(t)}catch(e){}location.href="https://t.me/azeakim"}
+upd();
+</script></body></html>
