@@ -35,7 +35,6 @@ h3{margin:24px 0 10px}
 <h1>♡ Azea Shop ♡</h1>
 <div class="sub">we're officially open | affordable services</div>
 <div class="nav"><a href="#products">Products</a><a href="#rules">Rules</a><a href="#payments">Payments</a></div>
-
 <div id="products">
 <h3>Tutorial - ₱100 each</h3>
 <div class="card selected" onclick="selectProduct(this,'Tutorial: How to fix sus account',100)"><b>How to fix sus account</b><div class="price">₱100</div></div>
@@ -45,31 +44,25 @@ h3{margin:24px 0 10px}
 <div class="card" onclick="selectProduct(this,'Tutorial: How to unli gmail',100)"><b>How to unli gmail</b><div class="price">₱100</div></div>
 <div class="card" onclick="selectProduct(this,'Tutorial: How to one name',100)"><b>How to one name</b><div class="price">₱100</div></div>
 <div class="card" onclick="selectProduct(this,'Tutorial: How to be gb seller',100)"><b>How to be gb seller</b><div class="price">₱100</div></div>
-
 <h3>Services</h3>
 <div class="card" onclick="selectProduct(this,'Sim Registration',20)"><b>Sim Registration</b><div class="price">₱20</div></div>
 <div class="card" onclick="selectProduct(this,'Stickers/Stamp',15)"><b>Stickers/Stamp</b><div class="price">₱15 each</div></div>
 <div class="card" onclick="selectProduct(this,'Stickers/Stamp Bulk',10)"><b>Stickers/Stamp Bulk</b><div class="price">₱10 each</div><div class="note">minimum of 8 pcs</div></div>
-
 <h3>ID's</h3>
 <div class="card" onclick="selectProduct(this,'ID Template',150)"><b>ID's Template</b><div class="price">₱150</div></div>
 <div class="card" onclick="selectProduct(this,'ID Soft Copy',100)"><b>ID's Soft Copy</b><div class="price">₱100</div></div>
-
 <h3>Seller Set TGA</h3>
 <div class="card" onclick="selectProduct(this,'Seller Set TGA Customize',100)"><b>TGA Customize</b><div class="price">₱100</div></div>
 <div class="card" onclick="selectProduct(this,'Seller Set TGA Premade',50)"><b>TGA Premade</b><div class="price">₱50</div></div>
 </div>
-
 <h3>Choose amount</h3>
 <div class="qty"><button onclick="changeQty(-1)">-</button><span id="qty">1</span><button onclick="changeQty(1)">+</button></div>
-
 <h3 id="payments">Choose payment</h3>
 <div class="paygrid">
 <div class="pay" onclick="selectPay(this,'Maya','09241713648','K***A L*N R*******O','inbound1790509605917617048.jpg')">Maya</div>
 <div class="pay" onclick="selectPay(this,'GoTyme','09241713648','K***A L*N R*******O','inbound391059519232167834.jpg')">GoTyme</div>
 <div class="pay" onclick="selectPay(this,'MariBank','11560287370','C**L E******M L****C','inbound3723900663375247485.jpg')">MariBank</div>
 </div>
-
 <div class="details" id="details">
 <div id="payName"></div>
 <img id="payQr" alt="Payment QR">
@@ -77,13 +70,10 @@ h3{margin:24px 0 10px}
 <div id="payAccount"></div><br>
 <button class="copy" onclick="copyNumber()">Copy number</button>
 </div>
-
 <button class="order" id="orderBtn" onclick="placeOrder()">Place Order - ₱100</button>
-
 <div class="box" id="rules"><b>Rules</b><br>• Payment first<br>• No refund once processed</div>
 <div class="box"><b>Payments</b><br>Maya, GoTyme, and MariBank only. Choose one above to see the QR and number.</div>
 </div>
-
 <script>
 let product="Tutorial: How to fix sus account", price=100, qty=1, payment="";
 function update(){document.getElementById('qty').textContent=qty;document.getElementById('orderBtn').textContent='Place Order - ₱'+(price*qty)}
@@ -98,11 +88,11 @@ document.getElementById('payNumber').textContent=number;
 document.getElementById('payAccount').textContent=account;
 }
 function copyNumber(){navigator.clipboard.writeText(document.getElementById('payNumber').textContent);alert('Number copied!')}
-function placeOrder(){
+async function placeOrder(){
 if(!payment){alert('Please choose Maya, GoTyme, or MariBank first.');return}
 let text=`Hello! I want to order:\nProduct: ${product}\nAmount: ${qty}\nTotal: ₱${price*qty}\nPayment: ${payment}`;
-navigator.clipboard.writeText(text);
-alert('Order copied! Paste it in your message to @azeakim and send your payment screenshot.');
+try{await navigator.clipboard.writeText(text)}catch(e){}
+window.location.href='https://t.me/azeakim';
 }
 update();
 </script>
