@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Azea Shop</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;background:#fff0f6;margin:0;color:#5c2e4a}
+header{background:#fff;padding:14px;text-align:center;position:sticky;top:0;box-shadow:0 2px 10px #ffd6e8}
+h1{color:#ff5c9e;margin:0}.sub{font-size:13px;color:#999}
+nav{margin-top:10px}nav a{color:#ff5c9e;text-decoration:none;font-weight:bold;margin:0 8px;font-size:14px}
+.wrap{max-width:600px;margin:auto;padding:20px}
+.card{background:#fff;border:2px solid #ffd6e8;border-radius:18px;padding:16px;margin:12px 0;cursor:pointer}
+.card.selected{border-color:#ff5c9e;background:#ffeef5}
+.price{color:#ff5c9e;font-weight:bold;font-size:20px}
+.qty{display:flex;align-items:center;justify-content:center;gap:20px;background:#fff;border-radius:18px;padding:14px;margin:16px 0}
+.qty button{width:42px;height:42px;border-radius:50%;border:0;background:#ffd6e8;color:#ff5c9e;font-size:22px;font-weight:bold}
+#num{font-size:22px;font-weight:bold}
+.order{width:100%;background:#ff5c9e;color:#fff;border:0;padding:16px;border-radius:30px;font-size:17px;font-weight:bold}
+.box{background:#fff;border-radius:18px;padding:16px;margin:18px 0;font-size:14px;line-height:1.6}
+</style>
+</head>
+<body>
+<header><h1>♡ Azea Shop ♡</h1><div class="sub">we're officially open | affordable services</div>
+<nav><a href="#products">Products</a><a href="#rules">Rules</a><a href="#payments">Payments</a></nav></header>
+<div class="wrap" id="products"><h3>Choose a service</h3><div id="list"></div>
+<h3>Choose amount</h3>
+<div class="qty"><button onclick="change(-1)">-</button><span id="num">1</span><button onclick="change(1)">+</button></div>
+<button class="order" id="order"></button>
+<div class="box" id="rules"><b>Rules</b><br>• Payment first<br>• No refund once processed</div>
+<div class="box" id="payments"><b>Payments</b><br>GCash only. Message @azeakim for the number.</div>
+</div>
+<script>
+// ===== EDIT MO LANG DITO PAG MAY BAGONG SERVICE =====
+// Add ka lang ng line: ["Name ng service", price],
+const services=[
+["Tutorial: How to Fix Sus Account",100],
+["Tutorial: How to Fix Disabled Account",100],
+["Tutorial: How to Fix Sus IG Account",100],
+["Tutorial: How to Fix Disabled IG Account",100],
+["Tutorial: How to Unli Gmail",100],
+["Tutorial: How to One Name",100],
+["Tutorial: How to Be GB Seller",100],
+["Sim Registration",20],
+["Stickers / Stamp (each)",15],
+["Stickers / Stamp Bulk (min. 8pcs)",10],
+["ID's Template",150],
+["ID's Soft Copy",100],
+["TGA Customize",100],
+["TGA Premade",50],
+];
+// ===== WAG MO NA GALAWIN SA BABA =====
+let selected=services[0],qty=1;
+const list=document.getElementById('list');
+function update(){document.getElementById('num').textContent=qty;document.getElementById('order').textContent=`Place Order - ₱${selected[1]*qty}`;}
+function change(n){qty=Math.max(1,qty+n);update();}
+services.forEach((p,i)=>{
+ const d=document.createElement('div');
+ d.className='card'+(i==0?' selected':'');
+ d.innerHTML=`<b>${p[0]}</b><br><span class="price">₱${p[1]}</span>`;
+ d.onclick=()=>{selected=p;document.querySelectorAll('.card').forEach(c=>c.classList.remove('selected'));d.classList.add('selected');update();};
+ list.appendChild(d);
+});
+update();
+document.getElementById('order').onclick=()=>{
+ const msg=encodeURIComponent(`Hi Azea Shop! I want to order:\n${selected[0]} x${qty}\nTotal: ₱${selected[1]*qty}`);
+ window.open('https://t.me/azeakim?text='+msg,'_blank');
+};
+</script>
+</body>
+</html>
