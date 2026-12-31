@@ -6,19 +6,22 @@
 <div id="products"></div>
 <h3>Choose amount</h3><div class="qty"><button onclick="chg(-1)">-</button><span id="qty">1</span><button onclick="chg(1)">+</button></div>
 <h3 id="payments">Choose payment</h3><div class="paygrid" id="pays"></div>
-<div class="box details" id="details"><div id="payName"></div><img id="qr"><div class="number" id="num"></div><div id="acc"></div><br><button class="copy" onclick="navigator.clipboard.writeText(num.textContent);alert('Number copied!')">Copy number</button></div>
+<div class="box details" id="details"><div id="payName"></div><img id="qr"><div class="number" id="num"></div><div id="acc"></div><br><button class="copy" onclick="copyNum()">Copy number</button></div>
 <button class="order" id="btn" onclick="order()">Place Order - ₱100</button>
 <div class="box" id="rules"><b>Rules</b><br>• Payment first<br>• No refund once processed</div>
 <div class="box"><b>Payments</b><br>Maya, GoTyme, and MariBank only. Choose one above to see the QR and number.</div>
 </div><script>
 let groups=[["Tutorial - ₱100 each",[["How to fix sus account",100],["How to fix disabled account",100],["How to fix sus IG account",100],["How to fix disabled IG account",100],["How to unli gmail",100],["How to one name",100],["How to be gb seller",100]]],["Services",[["Sim Registration",20],["Stickers/Stamp",15,"₱15 each"],["Stickers/Stamp Bulk",10,"₱10 each","minimum of 8 pcs"]]],["ID's",[["ID's Template",150],["ID's Soft Copy",100]]],["Seller Set TGA",[["TGA Customize",100],["TGA Premade",50]]]];
 let product="Tutorial: How to fix sus account",price=100,qty=1,payment="";
-groups.forEach(g=>{products.innerHTML+=`<h3>${g[0]}</h3>`;g[1].forEach(p=>{let d=document.createElement("div");d.className="card";d.innerHTML=`<b>${p[0]}</b><div class="price">${p[2]||"₱"+p[1]}</div>${p[3]?`<div class="note">${p[3]}</div>`:""}`;d.onclick=()=>{document.querySelectorAll(".card").forEach(x=>x.classList.remove("sel"));d.classList.add("sel");product=(g[0].startsWith("Tutorial")?"Tutorial: ":"")+p[0];price=p[1];if(p[0].includes("Bulk")&&qty<8)qty=8;upd()};products.appendChild(d)})});
+let box=document.getElementById("products");
+groups.forEach(g=>{let h=document.createElement("h3");h.textContent=g[0];box.appendChild(h);g[1].forEach(p=>{let d=document.createElement("div");d.className="card";d.innerHTML="<b>"+p[0]+"</b><div class='price'>"+(p[2]||"₱"+p[1])+"</div>"+(p[3]?"<div class='note'>"+p[3]+"</div>":"");d.onclick=()=>{document.querySelectorAll(".card").forEach(x=>x.classList.remove("sel"));d.classList.add("sel");product=(g[0].startsWith("Tutorial")?"Tutorial: ":"")+p[0];price=p[1];if(p[0].includes("Bulk")&&qty<8)qty=8;upd()};box.appendChild(d)})});
 document.querySelector(".card").classList.add("sel");
 let paysData=[["Maya","09241713648","K***A L*N R*******O","inbound1790509605917617048.jpg"],["GoTyme","09241713648","K***A L*N R*******O","inbound391059519232167834.jpg"],["MariBank","11560287370","C**L E******M L****C","inbound3723900663375247485.jpg"]];
-paysData.forEach(p=>{let d=document.createElement("div");d.className="pay";d.textContent=p[0];d.onclick=()=>{document.querySelectorAll(".pay").forEach(x=>x.classList.remove("sel"));d.classList.add("sel");payment=p[0];details.style.display="block";payName.textContent="Scan to pay via "+p[0];qr.src=p[3];num.textContent=p[1];acc.textContent=p[2]};pays.appendChild(d)});
-function upd(){document.getElementById("qty").textContent=qty;btn.textContent="Place Order - ₱"+price*qty}
+let payBox=document.getElementById("pays");
+paysData.forEach(p=>{let d=document.createElement("div");d.className="pay";d.textContent=p[0];d.onclick=()=>{document.querySelectorAll(".pay").forEach(x=>x.classList.remove("sel"));d.classList.add("sel");payment=p[0];document.getElementById("details").style.display="block";document.getElementById("payName").textContent="Scan to pay via "+p[0];document.getElementById("qr").src=p[3];document.getElementById("num").textContent=p[1];document.getElementById("acc").textContent=p[2]};payBox.appendChild(d)});
+function copyNum(){navigator.clipboard.writeText(document.getElementById("num").textContent);alert("Number copied!")}
+function upd(){document.getElementById("qty").textContent=qty;document.getElementById("btn").textContent="Place Order - ₱"+price*qty}
 function chg(n){qty=Math.max(product.includes("Bulk")?8:1,qty+n);upd()}
-async function order(){if(!payment)return alert("Please choose Maya, GoTyme, or MariBank first.");let t=`♡︎ 𝗵𝗲𝗹𝗹𝗼, 𝗮𝘇𝗲𝗮! ♡︎\n𝗶 𝘄𝗮𝗻𝘁 𝘁𝗼 𝗼𝗿𝗱𝗲𝗿\n\n𝗽𝗿𝗼𝗱𝘂𝗰𝘁: ${product}\n𝗾𝘂𝗮𝗻𝘁𝗶𝘁𝘆: ${qty}\n𝘁𝗼𝘁𝗮𝗹: ₱${price*qty}\n𝗽𝗮𝘆𝗺𝗲𝗻𝘁: ${payment}\n\nito po payment screenshot ko:`;try{await navigator.clipboard.writeText(t)}catch(e){}location.href="https://t.me/azeakim"}
+async function order(){if(!payment)return alert("Please choose Maya, GoTyme, or MariBank first.");let t="♡︎ 𝗵𝗲𝗹𝗹𝗼, 𝗮𝘇𝗲𝗮! ♡︎\n𝗶 𝘄𝗮𝗻𝘁 𝘁𝗼 𝗼𝗿𝗱𝗲𝗿\n\n𝗽𝗿𝗼𝗱𝘂𝗰𝘁: "+product+"\n𝗾𝘂𝗮𝗻𝘁𝗶𝘁𝘆: "+qty+"\n𝘁𝗼𝘁𝗮𝗹: ₱"+price*qty+"\n𝗽𝗮𝘆𝗺𝗲𝗻𝘁: "+payment+"\n\nito po payment screenshot ko:";try{await navigator.clipboard.writeText(t)}catch(e){}location.href="https://t.me/azeakim"}
 upd();
 </script></body></html>
