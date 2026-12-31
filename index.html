@@ -59,42 +59,4 @@ h3{margin:24px 0 10px}
 <div class="qty"><button onclick="changeQty(-1)">-</button><span id="qty">1</span><button onclick="changeQty(1)">+</button></div>
 <h3 id="payments">Choose payment</h3>
 <div class="paygrid">
-<div class="pay" onclick="selectPay(this,'Maya','09241713648','K***A L*N R*******O','inbound1790509605917617048.jpg')">Maya</div>
-<div class="pay" onclick="selectPay(this,'GoTyme','09241713648','K***A L*N R*******O','inbound391059519232167834.jpg')">GoTyme</div>
-<div class="pay" onclick="selectPay(this,'MariBank','11560287370','C**L E******M L****C','inbound3723900663375247485.jpg')">MariBank</div>
-</div>
-<div class="details" id="details">
-<div id="payName"></div>
-<img id="payQr" alt="Payment QR">
-<div class="number" id="payNumber"></div>
-<div id="payAccount"></div><br>
-<button class="copy" onclick="copyNumber()">Copy number</button>
-</div>
-<button class="order" id="orderBtn" onclick="placeOrder()">Place Order - ₱100</button>
-<div class="box" id="rules"><b>Rules</b><br>• Payment first<br>• No refund once processed</div>
-<div class="box"><b>Payments</b><br>Maya, GoTyme, and MariBank only. Choose one above to see the QR and number.</div>
-</div>
-<script>
-let product="Tutorial: How to fix sus account", price=100, qty=1, payment="";
-function update(){document.getElementById('qty').textContent=qty;document.getElementById('orderBtn').textContent='Place Order - ₱'+(price*qty)}
-function selectProduct(el,name,p){document.querySelectorAll('.card').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');product=name;price=p;if(name==='Stickers/Stamp Bulk'&&qty<8)qty=8;update()}
-function changeQty(n){qty=Math.max(1,qty+n);if(product==='Stickers/Stamp Bulk')qty=Math.max(8,qty);update()}
-function selectPay(el,name,number,account,qr){
-document.querySelectorAll('.pay').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');payment=name;
-document.getElementById('details').style.display='block';
-document.getElementById('payName').textContent='Scan to pay via '+name;
-document.getElementById('payQr').src=qr;
-document.getElementById('payNumber').textContent=number;
-document.getElementById('payAccount').textContent=account;
-}
-function copyNumber(){navigator.clipboard.writeText(document.getElementById('payNumber').textContent);alert('Number copied!')}
-async function placeOrder(){
-if(!payment){alert('Please choose Maya, GoTyme, or MariBank first.');return}
-let text=`Hello! I want to order:\nProduct: ${product}\nAmount: ${qty}\nTotal: ₱${price*qty}\nPayment: ${payment}`;
-try{await navigator.clipboard.writeText(text)}catch(e){}
-window.location.href='https://t.me/azeakim';
-}
-update();
-</script>
-</body>
-</html>
+<div class="pay" onclick="selectPay(this,'Maya','092417
